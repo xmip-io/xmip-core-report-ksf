@@ -26,6 +26,7 @@ use report_safeguard::{
 };
 
 /// KSF.
+#[derive(Clone, Copy, Debug)]
 pub struct Ksf;
 
 const REQUIREMENTS: &[&dyn Requirement] = &[

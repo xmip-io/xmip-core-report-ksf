@@ -37,7 +37,8 @@ fn it_names_each_requirement_once_cites_it_and_judges_nothing() {
 
 #[test]
 fn each_of_the_23_is_one_row_in_its_order() {
-    let probed = Composed::of(LOCATIONS).probed_with(Box::new(Ksf));
+    let composed = Composed::of(LOCATIONS);
+    let probed = composed.probed_with(&Ksf);
     let cited: Vec<&str> = probed
         .rows()
         .map(|row| {
@@ -52,7 +53,8 @@ fn each_of_the_23_is_one_row_in_its_order() {
 
 #[test]
 fn what_xmip_shows_is_evidence_and_the_rest_a_gap() {
-    let probed = Composed::of(LOCATIONS).probed_with(Box::new(Ksf));
+    let composed = Composed::of(LOCATIONS);
+    let probed = composed.probed_with(&Ksf);
     assert_eq!(
         probed.tally(),
         Tally {
